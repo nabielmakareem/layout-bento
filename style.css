@@ -5,37 +5,51 @@
 body {
   max-width: 1152px;
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 24px;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color: #0f172a;
-  line-height: 1.5;
+  color: #111827;
+  line-height: 1.45;
 }
 
-/* ===== Section ===== */
+/* ===== Section (bingkai seperti frame contoh) ===== */
 
 .bento-section {
-  padding: 64px 0;
+  border: 1px solid #ccd5df;
+  border-radius: 18px;
+  padding: 40px 24px 88px;
+  background-color: #ffffff;
 }
+
+/* Judul & subjudul: kotak abu di tengah, seperti contoh */
 
 .bento-header {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 36px;
 }
 
 .bento-header h2 {
-  margin: 0;
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
-  line-height: 1.15;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 5px 14px;
+  background-color: #dfe3e8;
+  border: 1px solid #6b7686;
+  font-size: 1.1875rem;
   font-weight: 700;
+  line-height: 1.25;
 }
 
 .bento-header p {
-  margin: 8px 0 0;
-  color: #475569;
+  width: fit-content;
+  margin: 10px auto 0;
+  padding: 3px 10px;
+  background-color: #dfe3e8;
+  border: 1px solid #6b7686;
+  font-size: 0.75rem;
+  color: #111827;
 }
 
 /* ===== Bento Grid =====
-   4 kolom di desktop:
+   4 kolom di desktop, lebar mengikuti contoh (di tengah):
      A A B B   (A = 2 kolom x 2 baris, B = 2 kolom x 1 baris)
      A A C D   (C dan D masing-masing 1 kotak)
      E F F F   (E = 1 kolom, F = 3 kolom)
@@ -48,50 +62,61 @@ body {
     "a a b b"
     "a a c d"
     "e f f f";
-  grid-auto-rows: 168px;
-  gap: 16px;
-  max-width: 960px;
+  grid-auto-rows: 92px;
+  gap: 8px;
+  max-width: 640px;
   margin: 0 auto;
 }
 
-.card-a { grid-area: a; }
-.card-b { grid-area: b; }
-.card-c { grid-area: c; }
-.card-d { grid-area: d; }
-.card-e { grid-area: e; }
-.card-f { grid-area: f; }
+.card-a {
+  grid-area: a;
+}
 
-/* ===== Card ===== */
+.card-b {
+  grid-area: b;
+}
+
+.card-c {
+  grid-area: c;
+}
+
+.card-d {
+  grid-area: d;
+}
+
+.card-e {
+  grid-area: e;
+}
+
+.card-f {
+  grid-area: f;
+}
+
+/* ===== Card (abu, sudut tajam, seperti contoh) ===== */
 
 .card {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 12px;
-  padding: 24px;
-  background-color: #eef2f6;
-  border: 1px solid #d9e1ea;
-  border-radius: 16px;
+  gap: 10px;
+  padding: 14px 16px;
+  background-color: #dde1e6;
+  border: 1px solid #5f6975;
+  border-radius: 2px;
   overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
 }
 
 .card h3 {
   margin: 0;
-  font-size: 1.0625rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   line-height: 1.3;
 }
 
 .card p {
-  margin: 4px 0 0;
-  font-size: 0.9375rem;
-  color: #475569;
+  margin: 2px 0 0;
+  font-size: 0.6875rem;
+  color: #3f4755;
 }
 
 /* Kotak A: label di atas, teks di bawah */
@@ -102,22 +127,23 @@ body {
 .card-a .label {
   align-self: flex-start;
   background-color: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  padding: 3px 10px;
-  font-size: 0.8125rem;
+  border: 1px solid #5f6975;
+  border-radius: 2px;
+  padding: 1px 6px;
+  font-size: 0.625rem;
   font-weight: 600;
-  color: #334155;
+  color: #111827;
 }
 
-.card-a p {
-  max-width: 34ch;
+/* Kotak B: teks di tengah vertikal */
+.card-b {
+  justify-content: center;
 }
 
 /* Kotak D: satu-satunya card gelap */
 .card-d {
-  background-color: #17293a;
-  border-color: #17293a;
+  background-color: #1b2a38;
+  border-color: #1b2a38;
 }
 
 .card-d h3 {
@@ -125,7 +151,7 @@ body {
 }
 
 .card-d p {
-  color: #cbd5e1;
+  color: #d7dee6;
 }
 
 /* Kotak F: teks di kiri, tombol di kanan */
@@ -138,19 +164,18 @@ body {
 
 .tombol {
   flex-shrink: 0;
-  background-color: #17293a;
+  background-color: #1b2a38;
   color: #ffffff;
   border: none;
-  border-radius: 8px;
-  padding: 10px 20px;
-  font-size: 0.9375rem;
+  border-radius: 2px;
+  padding: 6px 14px;
+  font-size: 0.6875rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease;
 }
 
 .tombol:hover {
-  background-color: #243a4f;
+  background-color: #2a3d4f;
 }
 
 /* ===== Tablet: 2 kolom ===== */
@@ -164,7 +189,7 @@ body {
       "c d"
       "e e"
       "f f";
-    grid-auto-rows: 156px;
+    grid-auto-rows: 96px;
   }
 }
 
@@ -172,11 +197,11 @@ body {
 
 @media (max-width: 520px) {
   body {
-    padding: 0 20px;
+    padding: 16px;
   }
 
   .bento-section {
-    padding: 48px 0;
+    padding: 32px 16px 56px;
   }
 
   .bento-grid {
@@ -188,10 +213,6 @@ body {
       "d"
       "e"
       "f";
-    grid-auto-rows: 148px;
-  }
-
-  .card {
-    padding: 20px;
+    grid-auto-rows: 100px;
   }
 }
