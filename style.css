@@ -1,0 +1,197 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 32px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #0f172a;
+  line-height: 1.5;
+}
+
+/* ===== Section ===== */
+
+.bento-section {
+  padding: 64px 0;
+}
+
+.bento-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.bento-header h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.bento-header p {
+  margin: 8px 0 0;
+  color: #475569;
+}
+
+/* ===== Bento Grid =====
+   4 kolom di desktop:
+     A A B B   (A = 2 kolom x 2 baris, B = 2 kolom x 1 baris)
+     A A C D   (C dan D masing-masing 1 kotak)
+     E F F F   (E = 1 kolom, F = 3 kolom)
+*/
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-areas:
+    "a a b b"
+    "a a c d"
+    "e f f f";
+  grid-auto-rows: 168px;
+  gap: 16px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.card-a { grid-area: a; }
+.card-b { grid-area: b; }
+.card-c { grid-area: c; }
+.card-d { grid-area: d; }
+.card-e { grid-area: e; }
+.card-f { grid-area: f; }
+
+/* ===== Card ===== */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 24px;
+  background-color: #eef2f6;
+  border: 1px solid #d9e1ea;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.card p {
+  margin: 4px 0 0;
+  font-size: 0.9375rem;
+  color: #475569;
+}
+
+/* Kotak A: label di atas, teks di bawah */
+.card-a {
+  justify-content: space-between;
+}
+
+.card-a .label {
+  align-self: flex-start;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.card-a p {
+  max-width: 34ch;
+}
+
+/* Kotak D: satu-satunya card gelap */
+.card-d {
+  background-color: #17293a;
+  border-color: #17293a;
+}
+
+.card-d h3 {
+  color: #ffffff;
+}
+
+.card-d p {
+  color: #cbd5e1;
+}
+
+/* Kotak F: teks di kiri, tombol di kanan */
+.card-f {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tombol {
+  flex-shrink: 0;
+  background-color: #17293a;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.tombol:hover {
+  background-color: #243a4f;
+}
+
+/* ===== Tablet: 2 kolom ===== */
+
+@media (max-width: 768px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas:
+      "a a"
+      "b b"
+      "c d"
+      "e e"
+      "f f";
+    grid-auto-rows: 156px;
+  }
+}
+
+/* ===== Mobile: 1 kolom ===== */
+
+@media (max-width: 520px) {
+  body {
+    padding: 0 20px;
+  }
+
+  .bento-section {
+    padding: 48px 0;
+  }
+
+  .bento-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "a"
+      "b"
+      "c"
+      "d"
+      "e"
+      "f";
+    grid-auto-rows: 148px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
